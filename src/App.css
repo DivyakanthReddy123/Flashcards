@@ -1,0 +1,124 @@
+/* Base app layout + themes (matches your HTML demo) */
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.app {
+  font-family: 'Roboto Mono', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  transition: background 0.5s ease;
+  padding-bottom: 80px; /* space for controls */
+  color: white;
+}
+
+/* Themes */
+.app.gradient {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.app.image {
+  background: url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1950&q=80")
+    no-repeat center center/cover;
+}
+.app.pattern {
+  background: repeating-linear-gradient(45deg, #2a2a2a, #2a2a2a 10px, #222 10px, #222 20px);
+}
+.app.dark {
+  background: #111;
+}
+
+/* Deck + Card animations */
+.deck {
+  position: relative;
+  width: 400px;
+  height: 280px;
+  margin-bottom: 60px; /* ensures no overlap with buttons */
+}
+
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition:
+    transform 0.5s cubic-bezier(.175, .885, .32, 1.275),
+    opacity 0.5s cubic-bezier(.175, .885, .32, 1.275);
+}
+
+.card .front,
+.card .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: #313131;
+  padding: 1em 2em;
+  color: white;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  transition:
+    transform 0.5s cubic-bezier(.175, .885, .32, 1.275),
+    opacity 0.5s cubic-bezier(.175, .885, .32, 1.275);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+  display: flex; justify-content: center; align-items: center;
+  text-align: center;
+  font-size: 1.1rem; line-height: 1.4;
+}
+
+.card .front {
+  transform: rotateY(0deg);
+  background: #ffffff;
+  color: #111;
+  z-index: 2;
+}
+
+.card .back {
+  transform: rotateY(-180deg);
+  background: #1f2937;
+  color: #f9fafb;
+  opacity: 0;
+}
+
+.card.flipped .front { transform: rotateY(180deg); }
+.card.flipped .back  { transform: rotateY(0deg); opacity: 1; z-index: 3; }
+
+/* Pile effect: show next 3 cards peeking */
+.card.behind-1 { transform: scale(0.96) translateY(30px); opacity: 0.7; z-index: 0; }
+.card.behind-2 { transform: scale(0.92) translateY(60px); opacity: 0.5; z-index: -1; }
+.card.behind-3 { transform: scale(0.88) translateY(90px); opacity: 0.3; z-index: -2; }
+
+/* Controls + inputs */
+.controls { display: flex; gap: 10px; margin-bottom: 20px; }
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none; border-radius: 6px;
+  background: #f43f5e; color: white;
+  cursor: pointer; transition: background 0.3s ease;
+}
+button:hover { background: #e11d48; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+textarea {
+  width: 100%; padding: 10px; border-radius: 8px; border: none;
+  outline: none; resize: vertical; font-family: 'Roboto Mono', monospace;
+  background: rgba(0,0,0,0.25); color: white;
+}
+
+select {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background: #fff; color: #111;
+}
+
+.uploader { color: #fff; margin-top: 10px; }
